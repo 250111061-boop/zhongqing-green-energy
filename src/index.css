@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   全局基础样式
+   ============================================ */
+
+/* 平滑滚动与全局字体 */
+html {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* ============================================
+   减少动画支持 - 遵循用户系统偏好
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* 视频背景替换 */
+  .reduced-motion\:hidden {
+    display: none !important;
+  }
+
+  .reduced-motion\:block {
+    display: block !important;
+  }
+
+  /* 仅针对有动画的元素，避免通配符影响所有元素 */
+  [class*="transition-"],
+  [class*="animate-"],
+  [class*="motion-"] {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================
+   焦点状态 - 仅对没有 Tailwind focus 样式的元素生效
+   ============================================ */
+
+/*
+ * 注意：组件中已使用 Tailwind 的 focus:ring-* 类名，
+ * 这里只作为后备样式，针对没有自定义 focus 样式的元素。
+ * Tailwind 的 focus:ring 创建的是 box-shadow，与 outline 不冲突。
+ */
+
+/* 移除默认的 focus outline，让组件自己控制 */
+*:focus {
+  outline: none;
+}
+
+/* 仅对键盘导航显示焦点指示器 */
+*:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* 如果元素已有 Tailwind focus:ring，则隐藏 outline 避免重复 */
+[class*="focus:ring"]:focus-visible,
+[class*="focus\:ring"]:focus-visible {
+  outline: none;
+}
+
+/* ============================================
+   Tailwind 组件层扩展 - 可复用的组件样式
+   ============================================ */
+@layer components {
+  /* 主按钮基础样式 */
+  .btn-primary {
+    @apply bg-blue-600 hover:bg-blue-700 text-white rounded-full font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+  }
+
+  /* 次要按钮基础样式 */
+  .btn-secondary {
+    @apply bg-white text-blue-600 hover:bg-slate-100 rounded-full font-medium shadow-lg transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-600;
+  }
+
+  /* 卡片悬浮效果 */
+  .card-hover {
+    @apply shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1;
+  }
+
+  /* 区块标题样式 */
+  .section-title {
+    @apply text-3xl md:text-5xl font-bold text-slate-900 tracking-tight;
+  }
+
+  /* 容器样式 */
+  .container-section {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+/* ============================================
+   文字选中样式
+   ============================================ */
+::selection {
+  background-color: #bfdbfe; /* blue-200 */
+  color: #1e3a8a; /* blue-900 */
+}
+
+/* ============================================
+   滚动条样式（可选）
+   ============================================ */
+/* Webkit 浏览器 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9; /* slate-100 */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8; /* slate-400 */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b; /* slate-500 */
+}
+
+/* ============================================
+   响应式图片/视频
+   ============================================ */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ============================================
+   打印样式
+   ============================================ */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

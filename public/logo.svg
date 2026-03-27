@@ -1,0 +1,69 @@
+<svg viewBox="0 0 500 140" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 渐变定义 -->
+    <linearGradient id="brandGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#06b6d4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#059669;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0284c7;stop-opacity:1" />
+    </linearGradient>
+    <!-- 阴影滤镜 -->
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+      <feOffset dx="0" dy="2" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.2"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- 左侧图标区域 -->
+  <g transform="translate(10, 10)" filter="url(#shadow)">
+    <!-- 外圆环 -->
+    <circle cx="55" cy="55" r="50" fill="none" stroke="url(#brandGradient)" stroke-width="4" opacity="0.8"/>
+    
+    <!-- H2 分子结构 -->
+    <circle cx="55" cy="55" r="18" fill="url(#brandGradient)" opacity="0.9"/>
+    <circle cx="35" cy="35" r="8" fill="url(#brandGradient)" opacity="0.6"/>
+    <circle cx="75" cy="35" r="8" fill="url(#brandGradient)" opacity="0.6"/>
+    <circle cx="35" cy="75" r="8" fill="url(#brandGradient)" opacity="0.6"/>
+    <circle cx="75" cy="75" r="8" fill="url(#brandGradient)" opacity="0.6"/>
+    
+    <!-- 连接线 -->
+    <line x1="55" y1="55" x2="35" y2="35" stroke="url(#brandGradient)" stroke-width="2" opacity="0.4"/>
+    <line x1="55" y1="55" x2="75" y2="35" stroke="url(#brandGradient)" stroke-width="2" opacity="0.4"/>
+    <line x1="55" y1="55" x2="35" y2="75" stroke="url(#brandGradient)" stroke-width="2" opacity="0.4"/>
+    <line x1="55" y1="55" x2="75" y2="75" stroke="url(#brandGradient)" stroke-width="2" opacity="0.4"/>
+    
+    <!-- 中心文字 -->
+    <text x="55" y="60" text-anchor="middle" font-size="16" font-weight="bold" fill="white">H₂</text>
+  </g>
+  
+  <!-- 右侧文字区域 -->
+  <g transform="translate(130, 45)">
+    <!-- 中文名称 -->
+    <text x="0" y="35" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="36" font-weight="bold" fill="url(#textGradient)" letter-spacing="12">
+      中氢绿能
+    </text>
+    
+    <!-- 英文名称 -->
+    <text x="0" y="65" font-family="Arial, sans-serif" font-size="14" font-weight="500" fill="#64748b" letter-spacing="2">
+      HYDROGEN GREEN ENERGY
+    </text>
+    
+    <!-- 装饰线 -->
+    <line x1="0" y1="75" x2="280" y2="75" stroke="url(#brandGradient)" stroke-width="2" opacity="0.5"/>
+  </g>
+  
+  <!-- 动态弧线装饰 -->
+  <path d="M 120,100 Q 200,90 300,105 T 450,100" fill="none" stroke="url(#brandGradient)" stroke-width="2" stroke-linecap="round" opacity="0.6">
+    <animate attributeName="d" values="M 120,100 Q 200,90 300,105 T 450,100; M 120,105 Q 200,95 300,110 T 450,105; M 120,100 Q 200,90 300,105 T 450,100" dur="3s" repeatCount="indefinite"/>
+  </path>
+</svg>
